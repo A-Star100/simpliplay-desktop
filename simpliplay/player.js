@@ -171,6 +171,10 @@ const { isHLS, isDASH } = await detectStreamType(url);
   
 
   if (url) {
+    if (previousObjectURL) {
+        URL.revokeObjectURL(previousObjectURL);
+        window.objectURL = previousObjectURL
+     }
     clearSubtitles();
     if (hls !== null) {
       hls.destroy()
