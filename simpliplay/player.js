@@ -174,6 +174,7 @@ const { isHLS, isDASH } = await detectStreamType(url);
     if (previousObjectURL) {
         URL.revokeObjectURL(previousObjectURL);
         window.objectURL = previousObjectURL
+        console.log("revoked object URL")
      }
     clearSubtitles();
     if (hls !== null) {
@@ -297,17 +298,20 @@ const { isHLS, isDASH } = await detectStreamType(url);
         if (previousObjectURL) {
             URL.revokeObjectURL(previousObjectURL);
             window.objectURL = previousObjectURL
+            console.log("revoked object URL")
         }
 
         // Revoke a drag-and-dropped file's object URL
     if (window.previousDropURL) {
         URL.revokeObjectURL(window.previousDropURL);
+        console.log("revoked drag n dropped object URL")
     }
     
         // Create a new object URL for a new file
         const fileURL = URL.createObjectURL(file);
         mediaPlayer.src = fileURL;
         mediaPlayer.load();
+        console.log("created object URL")
         if (autoplayCheckbox.checked) {
         mediaPlayer.play();
         }
