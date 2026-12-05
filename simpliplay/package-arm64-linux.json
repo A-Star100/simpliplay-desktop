@@ -16,7 +16,6 @@
   "snapcraft": {
     "base": "core24",
     "core24": {
-      "useLXD": true,
       "confinement": "strict"
     },
     "grade": "stable",
