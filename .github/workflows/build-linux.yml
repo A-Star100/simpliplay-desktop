@@ -111,7 +111,7 @@ jobs:
         run: sudo snap install core24
 
       - name: Build Snap
-        run: npx electron-builder --linux snap --arm64
+        run: SNAPCRAFT_BUILD_ENVIRONMENT=lxd npx electron-builder --linux snap --arm64
         working-directory: simpliplay
         #continue-on-error: true
       - name: Install Flatpak deps
