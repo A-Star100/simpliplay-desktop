@@ -112,7 +112,7 @@ jobs:
         run: sudo snap install core24
 
       - name: Build Snap
-        run: SNAPCRAFT_BUILD_ENVIRONMENT=lxd USE_SYSTEM_FPM=true npx electron-builder --linux snap --arm64
+        run: sg lxd -c "USE_SYSTEM_FPM=true npx electron-builder --linux snap --arm64"
         working-directory: simpliplay
         #continue-on-error: true
         
