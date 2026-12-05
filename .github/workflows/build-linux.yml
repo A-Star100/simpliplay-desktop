@@ -97,10 +97,11 @@ jobs:
           # theres a how to configure firewall guide that recommends this
           sudo iptables -I DOCKER-USER -i lxdbr0 -j ACCEPT
           sudo iptables -I DOCKER-USER -o lxdbr0 -j ACCEPT
-
+          
       - name: Install Snapcraft CLI
         run: sudo snap install snapcraft --classic --channel=8.x/stable
 
+      # the build used to fail without these 2 steps
       - name: Install GNOME packages
         run: sudo snap install gnome-3-28-1804
 
@@ -111,9 +112,10 @@ jobs:
         run: sudo snap install core24
 
       - name: Build Snap
-        run: SNAPCRAFT_BUILD_ENVIRONMENT=lxd npx electron-builder --linux snap --arm64
+        run: SNAPCRAFT_BUILD_ENVIRONMENT=lxd USE_SYSTEM_FPM=true npx electron-builder --linux snap --arm64
         working-directory: simpliplay
         #continue-on-error: true
+        
       - name: Install Flatpak deps
         run: |
           timeout 80s sudo add-apt-repository ppa:flatpak/stable
@@ -122,6 +124,7 @@ jobs:
           sudo apt-get install appstream appstream-compose appstream-util
           # setup flathub repo
           flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+          
       - name: Build Flatpak
         run: |
           # now build
