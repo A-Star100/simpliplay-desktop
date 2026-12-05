@@ -83,23 +83,17 @@ jobs:
         working-directory: simpliplay
 
       # the below deps are installed
-      # because multipass is a fresh container, i think
-      - name: Setup multipass
-        run: |
-          sudo snap install multipass
-          # no kvm, this could be very slow
-          sudo multipass set local.driver=qemu
-          sudo multipass networks
-          
+      # because for arm64, the snapcraft build
+      # environment is set to host; so build uses system deps
+
       - name: Update package listings and install libgdk-pixbuf
         run: sudo apt-get update && sudo apt-get install --only-upgrade libgdk-pixbuf-2.0-0
-                  
+
       - name: Install Snapcraft CLI
         run: sudo snap install snapcraft --classic --channel=8.x/stable
 
-      # # the build used to fail without these 2 steps
-      # - name: Install GNOME packages
-      #   run: sudo snap install gnome-3-28-1804
+      - name: Install GNOME packages
+        run: sudo snap install gnome-3-28-1804
 
       - name: Install GTK theme snap
         run: sudo snap install gtk-common-themes
@@ -108,10 +102,9 @@ jobs:
         run: sudo snap install core24
 
       - name: Build Snap
-        run: USE_SYSTEM_FPM=true npx electron-builder --linux snap --arm64
+        run: SNAPCRAFT_BUILD_ENVIRONMENT=host USE_SYSTEM_FPM=true npx electron-builder --linux snap --arm64
         working-directory: simpliplay
         #continue-on-error: true
-        
       - name: Install Flatpak deps
         run: |
           timeout 80s sudo add-apt-repository ppa:flatpak/stable
@@ -145,44 +138,3 @@ jobs:
         with:
           name: linux-arm64-flatpak
           path: simpliplay/dist/*.flatpak
-
-  # build_armv7:
-  #   runs-on: ubuntu-latest #prebuilt
-  #   steps:
-  #     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #7.0.1
-
-  #     - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 #7.0.0
-  #       with:
-  #         node-version: 22
- 
-  #     - name: Install dependencies
-  #       run: npm ci
-  #       working-directory: simpliplay
-
-  #     - name: Build AppImage
-  #       run: npx electron-builder --linux AppImage --armv7l
-  #       working-directory: simpliplay
-
-  #     - name: Build snap
-  #       run: npx electron-builder --linux snap --armv7l
-  #       working-directory: simpliplay
-        
-  #     - uses: actions/upload-artifact@v6
-  #       with:
-  #         name: linux-armv7l-v2-snap
-  #         path: simpliplay/dist/*.snap
-
-  #     - uses: actions/upload-artifact@v6
-  #       with:
-  #          name: linux-armv7-appimage
-  #          path: simpliplay/dist/*.AppImage
-
-      # - uses: actions/upload-artifact@v6
-      #   with:
-      #      name: linux-armv7-flatpak
-      #      path: simpliplay/dist/*.flatpak
-
-  # start-linux-tests:
-  #   name: Start Linux Tests
-  #   needs: [build_x64, build_arm64, build_armv7]
-  #   uses: ./.github/workflows/test-linux.yml
