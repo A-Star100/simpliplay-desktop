@@ -5,7 +5,7 @@
     <project_license>MIT</project_license>
     <name>SimpliPlay</name>
     <summary>Simple FOSS media player</summary>
-    <developer id="me.anirudhsevugan.SimpliPlay">
+    <developer id="me.anirudhsevugan">
         <name>Anirudh S</name>
     </developer>
     <content_rating type="oars-1.1" />
