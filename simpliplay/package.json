@@ -87,7 +87,6 @@
       "executableName": "SimpliPlay",
       "synopsis": "The mission to make media playback accessible anywhere, anytime.",
       "artifactName": "SimpliPlay-${arch}-linux.${ext}",
-      "syncDesktopName": true,
       "executableArgs": [
         "--ozone-platform-hint=auto"
       ]
