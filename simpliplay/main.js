@@ -64,7 +64,7 @@ const takeSnapshot = async () => {
   try {
     const image = await mainWindow.webContents.capturePage();
     const png = image.toPNG();
-    const snapshotsDir = path.join(app.getPath('pictures'), 'simpliplay-snapshots');
+    const snapshotsDir = path.join(app.getPath('pictures'), 'SimpliPlay');
     fs.mkdirSync(snapshotsDir, { recursive: true });
     const filePath = path.join(snapshotsDir, `snapshot-${Date.now()}.png`);
     fs.writeFileSync(filePath, png);
