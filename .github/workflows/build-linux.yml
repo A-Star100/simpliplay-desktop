@@ -22,6 +22,16 @@ jobs:
         run: npx electron-builder --linux snap AppImage --x64
         working-directory: simpliplay
 
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #7.0.2
+        with:
+          name: linux-x64-snap
+          path: simpliplay/dist/*.snap
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #7.0.2
+        with:
+          name: linux-x64-appimage
+          path: simpliplay/dist/*.AppImage
+
       - name: Rename files
         run: mv dist/SimpliPlay-x86_64-linux.AppImage dist/SimpliPlay-x64-linux.AppImage
         working-directory: simpliplay
@@ -43,18 +53,8 @@ jobs:
           mv *.flatpak dist/
         working-directory: simpliplay
         #continue-on-error: true
-
-      - uses: actions/upload-artifact@v6
-        with:
-          name: linux-x64-snap
-          path: simpliplay/dist/*.snap
-
-      - uses: actions/upload-artifact@v6
-        with:
-          name: linux-x64-appimage
-          path: simpliplay/dist/*.AppImage
           
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #7.0.2
         with:
           name: linux-x64-flatpak
           path: simpliplay/dist/*.flatpak
@@ -81,6 +81,11 @@ jobs:
       - name: Build AppImage
         run: npx electron-builder --linux AppImage --arm64
         working-directory: simpliplay
+        
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #7.0.2
+        with:
+          name: linux-arm64-appimage
+          path: simpliplay/dist/*.AppImage
 
       # the below deps are installed
       # because for arm64, the snapcraft build
@@ -104,6 +109,11 @@ jobs:
       - name: Build Snap
         run: SNAPCRAFT_BUILD_ENVIRONMENT=host USE_SYSTEM_FPM=true npx electron-builder --linux snap --arm64
         working-directory: simpliplay
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #7.0.2
+        with:
+          name: linux-arm64-snap
+          path: simpliplay/dist/*.snap
         #continue-on-error: true
       - name: Install Flatpak deps
         run: |
@@ -124,17 +134,7 @@ jobs:
         working-directory: simpliplay
         #continue-on-error: true
 
-      - uses: actions/upload-artifact@v6
-        with:
-          name: linux-arm64-appimage
-          path: simpliplay/dist/*.AppImage
-          
-      - uses: actions/upload-artifact@v6
-        with:
-          name: linux-arm64-snap
-          path: simpliplay/dist/*.snap
-
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #7.0.2
         with:
           name: linux-arm64-flatpak
           path: simpliplay/dist/*.flatpak
