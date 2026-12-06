@@ -16,6 +16,7 @@
   "snapcraft": {
     "base": "core24",
     "core24": {
+      "useDestructiveMode": true,
       "confinement": "strict"
     },
     "grade": "stable",
