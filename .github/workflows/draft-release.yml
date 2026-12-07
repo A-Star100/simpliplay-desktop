@@ -64,6 +64,5 @@ jobs:
             all-artifacts/**/*.dmg
             all-artifacts/**/*.flatpak
             all-artifacts/**/*.AppImage
-            all-artifacts/**/generated-sources.json
           token: ${{ secrets.GITHUB_TOKEN }}
         continue-on-error: true
