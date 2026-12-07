@@ -7,16 +7,17 @@ base-version: '26.08'
 command: run.sh
 separate-locales: false
 sdk-extensions:
-  - org.freedesktop.Sdk.Extension.node22
+  - org.freedesktop.Sdk.Extension.node24
 
 finish-args:
-  - --share=network
   - --share=ipc
   - --socket=wayland
   - --socket=fallback-x11
   - --socket=pulseaudio
-  - --persist=simpliplay-snapshots
-  - --device=dri
+  - --share=network
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --filesystem=xdg-pictures/SimpliPlay:create
+  - --env=ELECTRON_TRASH=gio
 
 modules:
   - name: simpliplay
@@ -31,9 +32,9 @@ modules:
             arch: "x64"
       build-args:
         - --share=network
-      append-path: /usr/lib/sdk/node22/bin
+      append-path: /usr/lib/sdk/node24/bin
       env:
-        - NODE_PATH: /usr/lib/sdk/node22/lib/node_modules
+        - NODE_PATH: /usr/lib/sdk/node24/lib/node_modules
     build-commands:
       - |
         cd simpliplay
@@ -57,5 +58,3 @@ modules:
         dest-filename: run.sh
         commands:
           - 'exec zypak-wrapper /app/lib/SimpliPlay/SimpliPlay --ozone-platform-hint=auto "$@"'
-      - type: patch
-        path: patches/fix-snapshot-path.patch
