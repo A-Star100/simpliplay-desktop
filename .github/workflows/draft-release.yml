@@ -21,7 +21,7 @@ jobs:
           # one commit by default
           fetch-depth: 0 
 
-      - name: Prepare folder(s)
+      - name: Prepare folder
         run: mkdir -p all-artifacts
 
       - name: Download artifacts
@@ -64,5 +64,6 @@ jobs:
             all-artifacts/**/*.dmg
             all-artifacts/**/*.flatpak
             all-artifacts/**/*.AppImage
+            all-artifacts/**/generated-sources.json
           token: ${{ secrets.GITHUB_TOKEN }}
         continue-on-error: true
