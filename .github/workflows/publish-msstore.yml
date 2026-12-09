@@ -18,24 +18,11 @@ jobs:
           jq 'del(.build.win)' package.json > tmp.json && mv tmp.json package.json
         working-directory: simpliplay
 
-      - name: Patch out update check
-        shell: bash
-        run: |
-           chmod +x .github/workflows/patches/remove_update_check.sh
-           .github/workflows/patches/remove_update_check.sh
-
       - name: Patch out DevTools
         shell: bash
         run: |
            chmod +x .github/workflows/patches/sandbox_devtools.sh
            .github/workflows/patches/sandbox_devtools.sh
-
-      - name: Fixup syntax on line 182
-        shell: bash
-        run: |
-          # because the other scripts removed a '}' on that line
-          # yes, this is bad, but everyone starts somewhere
-          sed -i '182s/$/}/' simpliplay/main.js
 
       - name: Show patches
         shell: bash
@@ -72,23 +59,21 @@ jobs:
         with:
            name: windows-arm64-appx
            path: simpliplay/dist/SimpliPlay-arm64-msstore.appx
-
-      # - name: Configure MS Store CLI
-      #   uses: microsoft/microsoft-store-apppublisher@v1.3
-      #   continue-on-error: true
-        
-      # - name: Reconfigure store credentials 
-      #   run: |
-      #       msstore reconfigure ` 
-      #         --tenantId ${{ secrets.MS_TENANT_ID }} ` 
-      #         --sellerId ${{ secrets.MS_SELLER_ID }} ` 
-      #         --clientId ${{ secrets.MS_CLIENT_ID }} ` 
-      #         --clientSecret ${{ secrets.MS_APPLICATION }} 
-      #   continue-on-error: true
+      
+      - name: Configure Microsoft Store CLI 
+        uses: microsoft/microsoft-store-apppublisher@cc9910a8d59f2eb55cbb83df0a3800cf3b5300e0 #v1.4
  
-      # - name: Publish Appx
-      #   run: |
-      #     msstore publish 'SimpliPlay_universal.appxbundle' -id 9NZK5K3P1T6M
-      # appx bundle is scrapped for now
-      #   working-directory: simpliplay/dist
-      #   continue-on-error: true
+      - name: Reconfigure store credentials 
+        run: msstore reconfigure ` 
+              --tenantId ${{ secrets.AZURE_AD_TENANT_ID }} ` 
+              --sellerId ${{ secrets.SELLER_ID }} ` 
+              --clientId ${{ secrets.AZURE_AD_APPLICATION_CLIENT_ID }} ` 
+              --clientSecret ${{ secrets.AZURE_AD_APPLICATION_SECRET }}
+ 
+      - name: Publish App package 
+        env: 
+          STOREID: 9NZK5K3P1T6M
+        run: |
+          # not an appxbundle yet
+          msstore publish '${{ github.workspace }}/simpliplay/dist/SimpliPlay-x64-msstore.appx' -id $STOREID
+          msstore publish '${{ github.workspace }}/simpliplay/dist/SimpliPlay-arm64-msstore.appx' -id $STOREID
