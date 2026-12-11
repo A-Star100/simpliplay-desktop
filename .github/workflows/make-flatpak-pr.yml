@@ -41,8 +41,9 @@ jobs:
           release_tag: ${{ github.event.inputs.tag }}
         run: |
           commit=$(git -C simpliplay-desktop/ rev-list -n 1 "refs/tags/$release_tag")
-
-          TAG="$tag" COMMIT="$commit" yq -i '
+          echo "Commit: $commit"
+          echo "Tag: $release_tag"
+          TAG="$release_tag" COMMIT="$commit" yq -i '
             (.modules[] | select(.name == "simpliplay") | .sources[] | select(.type == "git"))
             |= (.tag = strenv(TAG) | .commit = strenv(COMMIT))
           ' flatpak/me.anirudhsevugan.SimpliPlay.yml
