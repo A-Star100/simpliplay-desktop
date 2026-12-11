@@ -70,5 +70,5 @@ jobs:
           branch: update-to-${{ github.event.inputs.tag }}
           base: master
           commit-message: "Auto update generated sources json and tag and commit to match new release"
-          title: "Update for release "
+          title: "Update for release ${{ github.event.inputs.tag }}"
           body: "Auto update generated sources json and tag and commit to match new release"
