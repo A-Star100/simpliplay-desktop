@@ -32,10 +32,6 @@ jobs:
           name: linux-x64-appimage
           path: simpliplay/dist/*.AppImage
 
-      - name: Rename files
-        run: mv dist/SimpliPlay-x86_64-linux.AppImage dist/SimpliPlay-x64-linux.AppImage
-        working-directory: simpliplay
-
   build_arm64:
     runs-on: ubuntu-24.04-arm # cuz now electron-builder has core24 support
     steps:
