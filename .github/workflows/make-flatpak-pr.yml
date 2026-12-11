@@ -77,6 +77,6 @@ jobs:
           push-to-fork: anirudhsevugan-bot/me.anirudhsevugan.SimpliPlay
           branch: update-to-${{ steps.get-tag.outputs.tag }}
           base: master
-          commit-message: "Auto update generated sources json and tag and commit to match new release"
+          commit-message: "Auto update to release ${{ steps.get-tag.outputs.tag }}"
           title: "Update for release ${{ steps.get-tag.outputs.tag }}"
           body: "Auto update generated sources json and tag and commit to match new release"
