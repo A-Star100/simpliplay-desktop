@@ -20,7 +20,7 @@ the Snap client
 ```shell
 snap install simpliplay
 ```
-or you can install the Flatpak/AppImage from [GitHub Releases](https://github.com/A-Star100/simpliplay-desktop/releases).
+or you can install the AppImage from [GitHub Releases](https://github.com/A-Star100/simpliplay-desktop/releases).
 
 On macOS, you can use [Releases](https://github.com/A-Star100/simpliplay-desktop/releases).
 For platforms other than Windows, macOS, and Linux; they're not in this repo.
