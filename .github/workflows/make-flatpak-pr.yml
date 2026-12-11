@@ -2,16 +2,7 @@ name: Make flatpak PR
 
 on:
   workflow_dispatch:
-    # inputs:
-    #   tag:
-    #     description: 'Release tag to make PR from'
-    #     required: true
-    #     type: string
   workflow_call:
-    # inputs:
-    #   tag:
-    #     type: string
-    #     required: true
 
 jobs:
   update-files:
@@ -79,4 +70,4 @@ jobs:
           base: master
           commit-message: "Auto update to release ${{ steps.get-tag.outputs.tag }}"
           title: "Update for release ${{ steps.get-tag.outputs.tag }}"
-          body: "Auto update generated sources json and tag and commit to match new release"
+          body: "Auto update generated sources json and tag and commit to match release ${{ steps.get-tag.outputs.tag }}"
