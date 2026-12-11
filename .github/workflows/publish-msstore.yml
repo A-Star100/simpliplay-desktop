@@ -18,19 +18,6 @@ jobs:
           jq 'del(.build.win)' package.json > tmp.json && mv tmp.json package.json
         working-directory: simpliplay
 
-      - name: Patch out DevTools
-        shell: bash
-        run: |
-           chmod +x .github/workflows/patches/sandbox_devtools.sh
-           .github/workflows/patches/sandbox_devtools.sh
-
-      - name: Show patches
-        shell: bash
-        run: |
-          echo "note that this is a PATCHED main.js file, it can contain syntax errors. for new patches, check in a JS linter"
-          echo "and then EDIT this accordingly, otherwise store build can fail to launch"
-          cat simpliplay/main.js
-
       - name: Setup node
         uses: actions/setup-node@v6
         with:
