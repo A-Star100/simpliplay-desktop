@@ -40,13 +40,12 @@ jobs:
         env:  
           tag: ${{ github.event.inputs.tag }}
         run: |
-          commit=$(git rev-list -n 1 "refs/tags/$TAG")
+          commit=$(git -C simpliplay-desktop/ rev-list -n 1 "refs/tags/$TAG")
 
           TAG="$tag" COMMIT="$commit" yq -i '
             (.modules[] | select(.name == "simpliplay") | .sources[] | select(.type == "git"))
             |= (.tag = strenv(TAG) | .commit = strenv(COMMIT))
-          ' me.anirudhsevugan.SimpliPlay.yml
-        working-directory: flatpak
+          ' flatpak/me.anirudhsevugan.SimpliPlay.yml
         
       - name: Fork flatpak
         env:
