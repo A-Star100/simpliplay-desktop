@@ -37,7 +37,7 @@ jobs:
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #7.0.1
         with:
-          repository: A-Star100/me.anirudhsevugan.SimpliPlay_test
+          repository: flathub/me.anirudhsevugan.SimpliPlay
           token: ${{ secrets.WINGET_PAT }}
           path: flatpak
 
@@ -56,14 +56,14 @@ jobs:
       - name: Fork flatpak
         env:
           GH_TOKEN: ${{ secrets.WINGET_PAT }}
-        run: gh repo fork A-Star100/me.anirudhsevugan.SimpliPlay_test --clone=false
+        run: gh repo fork flathub/me.anirudhsevugan.SimpliPlay --clone=false
           
       - name: Open PR
         uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 #8.1.3
         with:
           token: ${{ secrets.WINGET_PAT }}
           path: flatpak
-          push-to-fork: anirudhsevugan-bot/me.anirudhsevugan.SimpliPlay_test
+          push-to-fork: anirudhsevugan-bot/me.anirudhsevugan.SimpliPlay
           branch: update-to-${{ github.event.inputs.tag }}
           base: main
           commit-message: "Auto update generated sources json and tag and commit to match new release"
