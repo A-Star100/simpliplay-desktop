@@ -7,6 +7,11 @@ on:
         description: 'Release tag to make PR from'
         required: true
         type: string
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
 
 jobs:
   update-files:
