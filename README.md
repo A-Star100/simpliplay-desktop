@@ -12,7 +12,11 @@ winget install simpliplay
 in Command Prompt, use [Releases](https://github.com/A-Star100/simpliplay-desktop/releases),
 or you can use the [Microsoft Store](https://apps.microsoft.com/detail/9NZK5K3P1T6M).
 
-On Linux, you can use the snap client to install:
+On Linux, you can use the Flathub repo
+```shell
+flatpak install flathub me.anirudhsevugan.SimpliPlay
+```
+the Snap client
 ```shell
 snap install simpliplay
 ```
