@@ -36,23 +36,23 @@ jobs:
         run: mv dist/SimpliPlay-x86_64-linux.AppImage dist/SimpliPlay-x64-linux.AppImage
         working-directory: simpliplay
 
-      - name: Install Flatpak deps
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y build-essential flatpak flatpak-builder
-          # setup flathub repo
-          flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-        #continue-on-error: true
+      # - name: Install Flatpak deps
+      #   run: |
+      #     sudo apt-get update
+      #     sudo apt-get install -y build-essential flatpak flatpak-builder
+      #     # setup flathub repo
+      #     flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+      #   #continue-on-error: true
         
-      - name: Build Flatpak
-        run: |
-          # now build
-          flatpak-builder --user --disable-rofiles-fuse --install-deps-from=flathub --force-clean build-dir flatpak/me.anirudhsevugan.SimpliPlay.yml
-          flatpak build-export repo build-dir
-          flatpak build-bundle repo SimpliPlay-x64-linux.flatpak me.anirudhsevugan.SimpliPlay
-          mv *.flatpak dist/
-        working-directory: simpliplay
-        #continue-on-error: true
+      # - name: Build Flatpak
+      #   run: |
+      #     # now build
+      #     flatpak-builder --user --disable-rofiles-fuse --install-deps-from=flathub --force-clean build-dir flatpak/me.anirudhsevugan.SimpliPlay.yml
+      #     flatpak build-export repo build-dir
+      #     flatpak build-bundle repo SimpliPlay-x64-linux.flatpak me.anirudhsevugan.SimpliPlay
+      #     mv *.flatpak dist/
+      #   working-directory: simpliplay
+      #   #continue-on-error: true
           
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #7.0.2
         with:
@@ -114,24 +114,25 @@ jobs:
         with:
           name: linux-arm64-snap
           path: simpliplay/dist/*.snap
-        #continue-on-error: true
-      - name: Install Flatpak deps
-        run: |
-          timeout 80s sudo add-apt-repository ppa:flatpak/stable
-          sudo apt-get update
-          sudo apt-get install -y build-essential flatpak flatpak-builder
-          sudo apt-get install appstream appstream-compose appstream-util
-          # setup flathub repo
-          flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
           
-      - name: Build Flatpak
-        run: |
-          # now build
-          flatpak-builder --user --disable-rofiles-fuse --install-deps-from=flathub --force-clean build-dir flatpak/me.anirudhsevugan.SimpliPlay.yml
-          flatpak build-export repo build-dir
-          flatpak build-bundle repo SimpliPlay-arm64-linux.flatpak me.anirudhsevugan.SimpliPlay
-          mv *.flatpak dist/
-        working-directory: simpliplay
+
+      # - name: Install Flatpak deps
+      #   run: |
+      #     timeout 80s sudo add-apt-repository ppa:flatpak/stable
+      #     sudo apt-get update
+      #     sudo apt-get install -y build-essential flatpak flatpak-builder
+      #     sudo apt-get install appstream appstream-compose appstream-util
+      #     # setup flathub repo
+      #     flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+          
+      # - name: Build Flatpak
+      #   run: |
+      #     # now build
+      #     flatpak-builder --user --disable-rofiles-fuse --install-deps-from=flathub --force-clean build-dir flatpak/me.anirudhsevugan.SimpliPlay.yml
+      #     flatpak build-export repo build-dir
+      #     flatpak build-bundle repo SimpliPlay-arm64-linux.flatpak me.anirudhsevugan.SimpliPlay
+      #     mv *.flatpak dist/
+      #   working-directory: simpliplay
         #continue-on-error: true
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #7.0.2
