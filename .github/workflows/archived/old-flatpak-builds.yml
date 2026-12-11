@@ -22,7 +22,8 @@
           name: linux-x64-flatpak
           path: simpliplay/dist/*.flatpak
         continue-on-error: true
-            - name: Install Flatpak deps
+        
+      - name: Install Flatpak deps
         run: |
           timeout 80s sudo add-apt-repository ppa:flatpak/stable
           sudo apt-get update
