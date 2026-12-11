@@ -23,6 +23,7 @@ jobs:
         id: get-tag
         run: |
           latest=$(git tag --sort=-v:refname | head -n 1)
+          echo "Tag: $latest"
           echo "tag=${latest:-release-0.0.0.0}" >> "$GITHUB_OUTPUT"
   make-flatpak-pr:
     needs: get-latest-tag
