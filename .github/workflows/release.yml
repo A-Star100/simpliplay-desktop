@@ -20,7 +20,7 @@ on:
         required: true
         default: 'all'
         type: choice
-        options: [snapstore, msstore, winget, flathub, all, none]
+        options: [snapstore, msstore, winget, all, none]
 
 jobs:
   build-linux:
@@ -55,11 +55,11 @@ jobs:
   #   uses: ./.github/workflows/publish-winget.yml
   #   secrets: inherit
 
-  make-flatpak-pr:
-    if: inputs.stores == 'flathub' || inputs.stores == 'all'
-    permissions:
-      contents: write
-    uses: ./.github/workflows/make-flatpak-pr.yml
+  # make-flatpak-pr:
+  #   if: inputs.stores == 'flathub' || inputs.stores == 'all'
+  #   permissions:
+  #     contents: write
+  #   uses: ./.github/workflows/make-flatpak-pr.yml
 
   build-msstore:
     if: inputs.stores == 'msstore' || inputs.stores == 'all'
