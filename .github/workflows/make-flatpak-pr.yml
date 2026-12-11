@@ -65,7 +65,7 @@ jobs:
           path: flatpak
           push-to-fork: anirudhsevugan-bot/me.anirudhsevugan.SimpliPlay
           branch: update-to-${{ github.event.inputs.tag }}
-          base: main
+          base: master
           commit-message: "Auto update generated sources json and tag and commit to match new release"
           title: "Update for release "
           body: "Auto update generated sources json and tag and commit to match new release"
