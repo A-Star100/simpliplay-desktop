@@ -2,25 +2,33 @@ name: Make flatpak PR
 
 on:
   workflow_dispatch:
-    inputs:
-      tag:
-        description: 'Release tag to make PR from'
-        required: true
-        type: string
+    # inputs:
+    #   tag:
+    #     description: 'Release tag to make PR from'
+    #     required: true
+    #     type: string
   workflow_call:
-    inputs:
-      tag:
-        type: string
-        required: true
+    # inputs:
+    #   tag:
+    #     type: string
+    #     required: true
 
 jobs:
   update-files:
     runs-on: ubuntu-latest
+    env:
+      main_js: "simpliplay/main.js"
     steps:
+      - name: Get tag
+        id: get-tag
+        run: | 
+          tag=$(grep -oP 'let version = "\K[^"]+' ${{ env.main_js }})
+          echo "tag=release-$tag" >> "$GITHUB_OUTPUT"
+          
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #7.0.1
         with:
           repository: A-Star100/simpliplay-desktop
-          ref: "refs/tags/${{ github.event.inputs.tag }}"
+          ref: "refs/tags/${{ steps.get-tag.outputs.tag }}"
           token: ${{ secrets.WINGET_PAT }}
           path: simpliplay-desktop
 
@@ -43,7 +51,7 @@ jobs:
 
       - name: Update tag and commit
         env:  
-          release_tag: ${{ github.event.inputs.tag }}
+          release_tag: ${{ steps.get-tag.outputs.tag }}
         run: |
           commit=$(git -C simpliplay-desktop/ rev-list -n 1 "refs/tags/$release_tag")
           echo "Commit: $commit"
@@ -67,8 +75,8 @@ jobs:
           token: ${{ secrets.WINGET_PAT }}
           path: flatpak
           push-to-fork: anirudhsevugan-bot/me.anirudhsevugan.SimpliPlay
-          branch: update-to-${{ github.event.inputs.tag }}
+          branch: update-to-${{ steps.get-tag.outputs.tag }}
           base: master
           commit-message: "Auto update generated sources json and tag and commit to match new release"
-          title: "Update for release ${{ github.event.inputs.tag }}"
+          title: "Update for release ${{ steps.get-tag.outputs.tag }}"
           body: "Auto update generated sources json and tag and commit to match new release"
