@@ -10,12 +10,15 @@ jobs:
     env:
       main_js: "simpliplay/main.js"
     steps:
-      - name: Get tag
+      - name: Parse version num
+        shell: bash
         id: get-tag
-        run: | 
-          tag=$(grep -oP 'let version = "\K[^"]+' ${{ env.main_js }})
-          echo "tag=release-$tag" >> "$GITHUB_OUTPUT"
-          
+        run: |
+          # search from main.js
+          version=$(awk -F"['\"]" '/let version/ {print $2}' main.js)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+        working-directory: simpliplay
+ 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #7.0.1
         with:
           repository: A-Star100/simpliplay-desktop
