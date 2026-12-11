@@ -32,21 +32,6 @@
     "directories": {
       "output": "dist"
     },
-    "flatpak": {
-      "runtime": "org.freedesktop.Platform",
-      "runtimeVersion": "25.08",
-      "sdk": "org.freedesktop.Sdk",
-      "base": "org.electronjs.Electron2.BaseApp",
-      "baseVersion": "25.08",
-      "finishArgs": [
-        "--share=ipc",
-        "--socket=wayland",
-        "--socket=fallback-x11",
-        "--device=dri",
-        "--socket=pulseaudio",
-        "--filesystem=~/simpliplay-snapshots"
-      ]
-    },
     "mac": {
       "target": [
         "dmg"
