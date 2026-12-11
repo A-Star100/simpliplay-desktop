@@ -62,7 +62,6 @@ jobs:
           files: |
             all-artifacts/**/*.exe
             all-artifacts/**/*.dmg
-            all-artifacts/**/*.flatpak
             all-artifacts/**/*.AppImage
           token: ${{ secrets.GITHUB_TOKEN }}
         continue-on-error: true
