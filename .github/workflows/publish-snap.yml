@@ -39,7 +39,7 @@ jobs:
 
       - name: Setup Snapcraft
         run: | 
-          sudo snap install snapcraft --classic --channel=latest/stable
+          sudo snap install snapcraft --channel=8.x/stable --classic
           echo "/snap/bin" >> $GITHUB_PATH
 
       - name: Publish to Snap Store
