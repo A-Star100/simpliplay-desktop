@@ -38,9 +38,9 @@ jobs:
 
       - name: Update tag and commit
         env:  
-          tag: ${{ github.event.inputs.tag }}
+          release_tag: ${{ github.event.inputs.tag }}
         run: |
-          commit=$(git -C simpliplay-desktop/ rev-list -n 1 "refs/tags/$TAG")
+          commit=$(git -C simpliplay-desktop/ rev-list -n 1 "refs/tags/$release_tag")
 
           TAG="$tag" COMMIT="$commit" yq -i '
             (.modules[] | select(.name == "simpliplay") | .sources[] | select(.type == "git"))
