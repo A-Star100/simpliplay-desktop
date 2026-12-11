@@ -1,0 +1,35 @@
+name: Post release
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish-winget:
+    if: ${{ github.event.release.prerelease && contains(github.event.release.tag_name, 'winget-') }}
+    uses: ./.github/workflows/publish-winget.yml
+    secrets: inherit
+  get-latest-tag:
+    runs-on: ubuntu-latest
+    outputs:
+      latest-tag: ${{ steps.get-tag.outputs.tag }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #7.0.1
+        with:
+          fetch-depth: 0
+    
+      - name: Get latest tag
+        id: get-tag
+        run: |
+          latest=$(git tag --sort=-v:refname | head -n 1)
+          echo "tag=${latest:-release-0.0.0.0}" >> "$GITHUB_OUTPUT"
+  make-flatpak-pr:
+    needs: get-latest-tag
+    if: ${{ !github.event.release.prerelease && contains(github.event.release.tag_name, 'release-') }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/make-flatpak-pr.yml
+    with:
+      tag: ${{ needs.get-latest-tag.outputs.latest-tag }}
+    secrets: inherit
