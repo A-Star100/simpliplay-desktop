@@ -52,6 +52,9 @@ jobs:
             (.modules[] | select(.name == "simpliplay") | .sources[] | select(.type == "git"))
             |= (.tag = strenv(TAG) | .commit = strenv(COMMIT))
           ' flatpak/me.anirudhsevugan.SimpliPlay.yml
+
+      - name: Move generated sources
+        run: mv simpliplay-desktop/simpliplay/generated-sources.json flatpak/generated-sources.json 
         
       - name: Fork flatpak
         env:
