@@ -2,15 +2,20 @@ name: Make flatpak PR
 
 on:
   workflow_dispatch:
-  workflow_call:
+    inputs:
+      tag:
+        description: 'Release tag to make PR from'
+        required: true
+        type: string
 
 jobs:
-  generate-sources:
+  update-files:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #7.0.1
         with:
           repository: A-Star100/simpliplay-desktop
+          ref: "refs/tags/${{ github.event.inputs.tag }}"
           token: ${{ secrets.WINGET_PAT }}
           path: simpliplay-desktop
 
@@ -24,15 +29,25 @@ jobs:
       - name: Generate sources
         run: flatpak-node-generator npm package-lock.json -o generated-sources.json
         working-directory: simpliplay-desktop/simpliplay
-        
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #7.0.2
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #7.0.1
         with:
-          name: generated-sources
-          path: simpliplay-desktop/simpliplay/generated-sources.json
-  make-pr:
-    needs: generate-sources
-    runs-on: ubuntu-latest
-    steps:
+          repository: flathub/me.anirudhsevugan.SimpliPlay
+          token: ${{ secrets.WINGET_PAT }}
+          path: flatpak
+
+      - name: Update tag and commit
+        env:  
+          tag: ${{ github.event.inputs.tag }}
+        run: |
+          commit=$(git rev-list -n 1 "refs/tags/$TAG")
+
+          TAG="$tag" COMMIT="$commit" yq -i '
+            (.modules[] | select(.name == "simpliplay") | .sources[] | select(.type == "git"))
+            |= (.tag = strenv(TAG) | .commit = strenv(COMMIT))
+          ' me.anirudhsevugan.SimpliPlay.yml
+        working-directory: flatpak
+        
       - name: Fork flatpak
         env:
           GH_TOKEN: ${{ secrets.WINGET_PAT }}
@@ -43,11 +58,6 @@ jobs:
           repository: flathub/me.anirudhsevugan.SimpliPlay
           token: ${{ secrets.WINGET_PAT }}
           path: flatpak
-        
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 #8.0.2
-        with:
-          name: generated-sources
-          path: flatpak
           
       - name: Open PR
         uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 #8.1.3
@@ -55,8 +65,8 @@ jobs:
           token: ${{ secrets.WINGET_PAT }}
           path: flatpak
           push-to-fork: anirudhsevugan-bot/me.anirudhsevugan.SimpliPlay
-          branch: update-run-${{ github.run_number }}
+          branch: update-to-${{ github.event.inputs.tag }}
           base: main
-          commit-message: "Auto update generated sources json to match new release"
-          title: "Update generated sources"
-          body: "Auto update generated sources json to match new release"
+          commit-message: "Auto update generated sources json and tag and commit to match new release"
+          title: "Update for release "
+          body: "Auto update generated sources json and tag and commit to match new release"
