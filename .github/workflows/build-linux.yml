@@ -70,7 +70,7 @@ jobs:
         run: sudo snap install snapcraft --classic --channel=8.x/stable
 
       - name: Install GNOME packages
-        run: sudo snap install gnome-3-28-1804
+        run: sudo snap install gnome-46-2404 && sudo snap install gnome-46-2404-sdk
 
       - name: Install GTK theme snap
         run: sudo snap install gtk-common-themes
