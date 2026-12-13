@@ -41,11 +41,6 @@ jobs:
         with:
           node-version: 24
 
-      - name: Use arm64 package.json instead of x64
-        run: |
-          mv simpliplay/package.json simpliplay/package-unused.json
-          mv simpliplay/package-arm64-linux.json simpliplay/package.json
-
       - name: Install project deps
         run: npm ci
         working-directory: simpliplay
