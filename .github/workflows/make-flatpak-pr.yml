@@ -67,6 +67,7 @@ jobs:
         uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 #8.1.3
         with:
           token: ${{ secrets.WINGET_PAT }}
+          sign-commits: true
           path: flatpak
           push-to-fork: anirudhsevugan-bot/me.anirudhsevugan.SimpliPlay
           branch: update-to-${{ steps.get-tag.outputs.tag }}
