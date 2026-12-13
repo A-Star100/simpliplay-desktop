@@ -67,9 +67,9 @@ jobs:
       #   run: sudo apt-get update && sudo apt-get install --only-upgrade libgdk-pixbuf-2.0-0
 
       - name: Install Snapcraft CLI
-        run: snap install snapcraft --classic --channel=8.x/stable
+        run: sudo snap install snapcraft --classic --channel=8.x/stable
       - name: Install core22 snap
-        run: snap install core22
+        run: sudo snap install core22
 
       - name: Build Snap
         run: |
