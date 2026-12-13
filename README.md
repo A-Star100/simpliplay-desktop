@@ -17,6 +17,7 @@ On Linux, you can use the Flathub repo
 flatpak install flathub me.anirudhsevugan.SimpliPlay
 ```
 the AppImage from [GitHub Releases](https://github.com/A-Star100/simpliplay-desktop/releases),
+
 or the Snap client
 ```shell
 snap install simpliplay
