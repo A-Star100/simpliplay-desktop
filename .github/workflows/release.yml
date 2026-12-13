@@ -9,12 +9,12 @@ on:
         default: 'edge'
         type: choice
         options: [edge, stable, beta, canary]
-      snap_arches:
-        description: 'Snap Store architectures to publish for'
-        required: true
-        default: 'all'
-        type: choice
-        options: [x64, arm64, all]
+      # snap_arches:
+      #   description: 'Snap Store architectures to publish for'
+      #   required: true
+      #   default: 'all'
+      #   type: choice
+      #   options: [x64, arm64, all]
       stores:
         description: "Storefronts (doesn't include GitHub Releases obviously) to build and/or publish for"
         required: true
@@ -39,7 +39,7 @@ jobs:
     uses: ./.github/workflows/publish-snap.yml
     with:
       channel: ${{ inputs.snap_channel }}
-      arches: ${{ inputs.snap_arches }}
+      # arches: ${{ inputs.snap_arches }}
     secrets: inherit
 
   # winget ci builds its own version
