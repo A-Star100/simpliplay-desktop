@@ -61,13 +61,6 @@ jobs:
 
       - uses: canonical/setup-lxd@8c6a87bfb56aa48f3fb9b830baa18562d8bfd4ee #1.0
 
-      - name: Launch and configure lxd
-        run: |
-          lxc launch ubuntu:22.04 u1
-          lxc exec u1 -- snap install snapcraft --classic --channel=8.x/stable
-          lxc exec u1 -- ln -s /snap/bin/snapcraft /usr/local/bin/snapcraft
-          lxc exec u1 -- sudo snap install core22
-
       # the below deps are installed
       # because for arm64, the snapcraft build
       # environment is set to host; so build uses system deps
@@ -75,14 +68,14 @@ jobs:
       # - name: Update package listings and install some stuff
       #   run: sudo apt-get update && sudo apt-get install --only-upgrade libgdk-pixbuf-2.0-0 && sudo apt-get install -y build-essential libc6-dev
 
-      # - name: Install Snapcraft CLI
-      #   run: sudo snap install snapcraft --classic --channel=8.x/stable
+      - name: Install Snapcraft CLI
+        run: sudo snap install snapcraft --classic --channel=8.x/stable && echo "/snap/bin" >> $GITHUB_PATH
       # - name: Install core22 snap
       #   run: sudo snap install core22
 
       - name: Build Snap
         run: |
-           lxc exec u1 -- bash -c "SNAPCRAFT_BUILD_ENVIRONMENT=host npx electron-builder --linux snap --arm64"
+            sg lxd -c "SNAPCRAFT_BUILD_ENVIRONMENT=host npx electron-builder --linux snap --arm64"
         working-directory: simpliplay
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #7.0.2
