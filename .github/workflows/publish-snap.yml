@@ -9,12 +9,6 @@ on:
         default: 'edge'
         type: choice
         options: [edge, stable, beta, candidate]
-      arches:
-        description: 'Arches to publish for'
-        required: true
-        default: 'all'
-        type: choice
-        options: [x64, arm64, all]
   workflow_call:
     inputs:
       channel:
@@ -35,7 +29,7 @@ jobs:
         run: |
           mkdir -p final-snaps
           # pulls all the snaps
-          gh run download --dir final-snaps --pattern "*-snap"
+          gh run download --dir final-snaps --pattern "linux-x64-snap"
 
       - name: Setup Snapcraft
         run: | 
@@ -53,14 +47,16 @@ jobs:
           echo "Publishing for $arch architecture(s)"
           base="final-snaps"
 
-          # check for arches input
-          if [[ "$arch" == "x64" ]]; then
-              valid=("linux-x64-snap")  
-          elif [[ "$arch" == "arm64" ]]; then
-              valid=("linux-arm64-snap")
-          else
-              valid=("linux-x64-snap" "linux-arm64-snap")  
-          fi
+          # # check for arches input
+          # if [[ "$arch" == "x64" ]]; then
+          #     valid=("linux-x64-snap")  
+          # elif [[ "$arch" == "arm64" ]]; then
+          #     valid=("linux-arm64-snap")
+          # else
+          #     valid=("linux-x64-snap" "linux-arm64-snap")  
+          # fi
+
+          valid=("linux-x64-snap")
 
           for artifact in "${valid[@]}"; do
             subdir="$base/$artifact"
