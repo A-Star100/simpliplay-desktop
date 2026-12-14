@@ -23,13 +23,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #7.0.1
-      - name: Download all Snaps
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          mkdir -p final-snaps
-          # pulls all the snaps
-          gh run download --dir final-snaps --pattern "linux-x64-snap"
+      
+      - name: Download all snaps
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 #8.0.2
+        with:
+          path: ./snaps
+          pattern: linux-x64-snap
+          merge-multiple: true
 
       - name: Setup Snapcraft
         run: | 
@@ -44,7 +44,7 @@ jobs:
           # arch: ${{ github.event.inputs.arches }}
         run: |
           echo "Publishing snaps to: $channel"
-          base="final-snaps"
+          base="snaps"
 
           valid=("linux-x64-snap")
 
