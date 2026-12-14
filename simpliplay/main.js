@@ -185,8 +185,8 @@ if (appMenu && !appMenu.submenu.items.some(item => item.label === 'Check for Upd
     };
 
     addMenuItem('Source Code', 'https://github.com/A-Star100/simpliplay-desktop');
-    addMenuItem('Website', 'https://simpliplay.netlify.app');
-    addMenuItem('Help Center', 'https://simpliplay.netlify.app/help');
+    addMenuItem('Website', 'https://simpliplay.anirudhsevugan.me');
+    addMenuItem('Help Center', 'https://simpliplay.anirudhsevugan.me/help');
 
     // Check for Updates
   if (!helpMenu.submenu.items.some(item => item.label === 'Check for Updates')) {
@@ -321,7 +321,7 @@ addonsMenu.append(new MenuItem({
 addonsMenu.append(new MenuItem({
   label: 'Store',
   click: () => {
-    shell.openExternal("https://simpliplay.netlify.app/addons/")
+    shell.openExternal("https://simpliplay.anirudhsevugan.me/addons/")
   }
 }));
 
