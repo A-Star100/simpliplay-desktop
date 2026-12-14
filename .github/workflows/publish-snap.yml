@@ -41,20 +41,11 @@ jobs:
         env:
           SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.STORE_LOGIN }}
           channel: ${{ github.event.inputs.channel }}
-          arch: ${{ github.event.inputs.arches }}
+          # arch: ${{ github.event.inputs.arches }}
         run: |
+          set -euo pipefail
           echo "Publishing snaps to: $channel"
-          echo "Publishing for $arch architecture(s)"
           base="final-snaps"
-
-          # # check for arches input
-          # if [[ "$arch" == "x64" ]]; then
-          #     valid=("linux-x64-snap")  
-          # elif [[ "$arch" == "arm64" ]]; then
-          #     valid=("linux-arm64-snap")
-          # else
-          #     valid=("linux-x64-snap" "linux-arm64-snap")  
-          # fi
 
           valid=("linux-x64-snap")
 
