@@ -6,4 +6,4 @@ ___
 Refer to the [installation guide](https://simpliplay.netlify.app/docs/docs/General/user-install)!
 
 ## Development setup
-Read the docs ([Electron - Tutorial](https://www.electronjs.org/docs/latest/tutorial/tutorial-prerequisites).
+Read the docs ([Electron - Tutorial](https://www.electronjs.org/docs/latest/tutorial/tutorial-prerequisites)).
