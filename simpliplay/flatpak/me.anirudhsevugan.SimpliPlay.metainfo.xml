@@ -59,5 +59,6 @@
     </keywords>
     <url type="homepage">https://simpliplay.netlify.app/</url>
     <url type="vcs-browser">https://github.com/A-Star100/simpliplay-desktop</url>
+    <url type="bugtracker">https://github.com/A-Star100/simpliplay-desktop/issues</url>
     <project_group>SimpliPlay</project_group>
 </component>
