@@ -1,6 +1,6 @@
 {
   "name": "SimpliPlay",
-  "version": "2.3.4",
+  "version": "2.3.5",
   "description": "The mission to make media playback accessible on every platform, anywhere, anytime.",
   "main": "./main.js",
   "scripts": {
@@ -146,7 +146,7 @@
     ]
   },
   "devDependencies": {
-    "electron": "45.7.0",
+    "electron": "45.8.2",
     "electron-builder": "^26.18.0"
   }
 }
