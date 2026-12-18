@@ -6,7 +6,7 @@ on:
       channel:
         description: 'Channel to release to'
         required: true
-        default: 'edge'
+        default: 'stable'
         type: choice
         options: [edge, stable, beta, candidate]
   workflow_call:
