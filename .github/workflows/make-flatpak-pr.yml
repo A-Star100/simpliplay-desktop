@@ -72,6 +72,6 @@ jobs:
           push-to-fork: anirudhsevugan-bot/me.anirudhsevugan.SimpliPlay
           branch: update-to-${{ github.event.inputs.tag }}
           base: master
-          commit-message: "Auto update to release ${{ github.event.inputs.tag }}"
-          title: "Update for release ${{ github.event.inputs.tag }}"
-          body: "Auto update generated sources json and tag and commit to match release ${{ github.event.inputs.tag }}"
+          commit-message: "Auto update to ${{ github.event.inputs.tag }}"
+          title: "Update to ${{ github.event.inputs.tag }}"
+          body: "Auto update generated sources json and tag and commit to match ${{ github.event.inputs.tag }}"
