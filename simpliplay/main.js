@@ -440,16 +440,13 @@ function openFileSafely(filePath) {
 }
 
 function isValidFileArg(arg) {
-  if (!arg || arg.startsWith('-') || arg.includes('electron')) return false;
-
   const resolvedPath = path.resolve(arg);
-  if (!fs.existsSync(resolvedPath)) return false;
-
-  // reject known bad extensions
-  const badExtensions = ['.exe', '.bat', '.cmd', '.sh', '.msi', '.com', '.vbs', '.ps1', '.jar', '.scr'];
-  const ext = path.extname(resolvedPath).toLowerCase();
-
-  return !badExtensions.includes(ext);
+  try {
+    // for zypak since the slice returns the /app/lib path
+    return fs.statSync(resolvedPath).isFile();
+  } catch {
+    return false;
+  }
 }
 
 app.on("window-all-closed", () => {
