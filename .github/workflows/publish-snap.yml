@@ -45,20 +45,15 @@ jobs:
         run: |
           echo "Publishing snaps to: $channel"
           base="snaps"
-
-          valid=("linux-x64-snap")
-
-          for artifact in "${valid[@]}"; do
-            subdir="$base/$artifact"
+          subdir="$base/"
             
-            if [ -d "$subdir" ]; then
-              echo "Checking artifact folder: $subdir"
-              find "$subdir" -name "*.snap" | while read -r snap_file; do
-                echo "Uploading $snap_file to $channel"
-                snapcraft upload "$snap_file" --release "${channel:-latest/stable}"
-              done
-            else
-              echo "An artifact wasn't found... $artifact was expected at $subdir"
-              echo "Please fix the file structure and try again"
-            fi
-          done
+          if [ -d "$subdir" ]; then
+            echo "Checking artifact folder: $subdir"
+            find "$subdir" -name "*.snap" | while read -r snap_file; do
+              echo "Uploading $snap_file to $channel"
+              snapcraft upload "$snap_file" --release "${channel:-latest/stable}"
+            done
+          else
+            echo "An artifact wasn't found: $artifact was expected at $subdir"
+            echo "Please fix the file structure and try again"
+          fi
