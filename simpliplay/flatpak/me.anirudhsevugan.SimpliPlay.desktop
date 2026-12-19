@@ -2,8 +2,9 @@
 Name=SimpliPlay
 Comment=Simple media player with minimal UI and customizability via add-ons.
 GenericName=Media Player
-Exec="run.sh"
+Exec="run.sh %U"
 Terminal=false
 Type=Application
 Icon=me.anirudhsevugan.SimpliPlay
 Categories=AudioVideo;Video;Player;
+MimeType=video/mp4;video/x-matroska;video/webm;video/x-m4v;video/quicktime;video/ogg;audio/mp4;audio/x-m4a;audio/ogg;audio/mpeg;audio/mp3;audio/wav;audio/x-wav;audio/flac;
