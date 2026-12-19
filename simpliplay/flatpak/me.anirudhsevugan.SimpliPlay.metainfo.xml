@@ -19,7 +19,7 @@
         <li>Streams support (HLS and MPEG-DASH) and common codecs</li>
         <li>Addons (in JavaScript) can be used to customize media playback, from custom skins to new features</li>
         <li>Subtitles support (WebVTT and SRT)</li>
-        <li>Screenshots using Ctrl+S to capture media, as well as any add-ons you've created</li>
+        <li>Screenshots using Ctrl+S to capture any moments in your media, as well as any add-ons you've created</li>
         <li>Use DevTools (identical to what's in Chrome) to edit code for the player in realtime</li>
     </ul>
 
