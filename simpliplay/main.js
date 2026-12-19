@@ -434,7 +434,7 @@ function openFileSafely(filePath) {
     hasOpenedFile = true;
 
     const absPath = path.resolve(filePath); // ensure absolute path
-
+    const winFileURL = pathToFileURL(absPath).href;
     const sendToRenderer = () => {
       mainWindow.webContents.send("play-media", winFileURL);
       setTimeout(() => (hasOpenedFile = false), 1000);
