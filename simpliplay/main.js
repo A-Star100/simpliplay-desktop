@@ -410,7 +410,7 @@ app.whenReady().then(() => {
     openFileSafely(filePath);
   });
 
-  if (["win32", "linux"].includes(process.platform)) { 
+  if (app.isPackaged && ["win32", "linux"].includes(process.platform)) { 
     if (!app.requestSingleInstanceLock()) {
       app.quit();
     } else {
