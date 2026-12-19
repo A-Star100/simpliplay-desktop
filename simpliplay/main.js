@@ -21,7 +21,7 @@ if (process.argv.includes('--disable-gpu')) {
   gpuAccel = "disabled";
 }
 
-// handle file open events
+// handle file open events on macOS
 app.on('open-file', (event, filePath) => {
   event.preventDefault();
   openFile(filePath);
