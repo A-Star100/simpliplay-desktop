@@ -70,7 +70,8 @@ jobs:
           sign-commits: true
           path: flatpak
           push-to-fork: anirudhsevugan-bot/me.anirudhsevugan.SimpliPlay
-          branch: update-to-${{ github.event.inputs.tag }}
+          branch: update-app
+          delete-branch: true
           base: master
           commit-message: "Auto update to ${{ github.event.inputs.tag }}"
           title: "Update to ${{ github.event.inputs.tag }}"
