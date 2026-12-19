@@ -435,12 +435,18 @@ function openFileSafely(filePath) {
 
     const absPath = path.resolve(filePath); // ensure absolute path
 
-    if (mainWindow?.webContents) {
-        const winFileURL = pathToFileURL(filePath).href; // encode path for no special characters
-        mainWindow.webContents.send("play-media", winFileURL);
-    }
+    const sendToRenderer = () => {
+      mainWindow.webContents.send("play-media", winFileURL);
+      setTimeout(() => (hasOpenedFile = false), 1000);
+    };
 
-    setTimeout(() => (hasOpenedFile = false), 1000);
+    // if it has only just launched, wait for it to finish loading first
+    // then send the file path to renderer
+    if (mainWindow?.webContents && !mainWindow.webContents.isLoading()) {
+      sendToRenderer();
+    } else if (mainWindow?.webContents) {
+      mainWindow.webContents.once("did-finish-load", sendToRenderer);
+    }
   }
 }
 
