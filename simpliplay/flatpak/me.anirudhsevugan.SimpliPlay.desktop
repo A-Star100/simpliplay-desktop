@@ -2,7 +2,7 @@
 Name=SimpliPlay
 Comment=Simple media player with minimal UI and customizability via add-ons.
 GenericName=Media Player
-Exec=run.sh %U
+Exec=run.sh %F
 Terminal=false
 Type=Application
 Icon=me.anirudhsevugan.SimpliPlay
