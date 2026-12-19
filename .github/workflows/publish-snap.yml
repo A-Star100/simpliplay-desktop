@@ -54,6 +54,6 @@ jobs:
               snapcraft upload "$snap_file" --release "${channel:-latest/stable}"
             done
           else
-            echo "An artifact wasn't found: $artifact was expected at $subdir"
+            echo "$subdir could not be found"
             echo "Please fix the file structure and try again"
           fi
