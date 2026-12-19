@@ -396,7 +396,7 @@ app.whenReady().then(() => {
   mainWindow?.on("blur", unregisterShortcuts);
 
   // Store but delay opening
-  const args = process.argv.slice(1);
+  const args = process.argv.slice(2);
   const fileArg = args.find(isValidFileArg);
 
   if (fileArg) {
@@ -415,9 +415,14 @@ app.whenReady().then(() => {
       app.quit();
     } else {
       app.on("second-instance", (event, argv) => {
-        const fileArg = argv.find(isValidFileArg);
+        const fileArg = argv.slice(1).findLast(isValidFileArg);
         if (fileArg) openFileSafely(fileArg);
       });
+     app.whenReady().then(() => {
+      // try and get a file at launch
+      const fileAtLaunch = process.argv.slice(1).findLast(isValidFileArg);
+      if (fileAtLaunch) openFileSafely(fileAtLaunch);
+     });
     }
   }
 });
