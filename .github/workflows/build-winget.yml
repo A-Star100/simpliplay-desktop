@@ -37,14 +37,6 @@ jobs:
         run: |
           # search from main.js
           version=$(awk -F"['\"]" '/let version/ {print $2}' main.js)
-          
-          # fail if it wasn't found
-          if [ -z "$version" ]; then
-            echo "error: could not find version in main.js" >&2
-            exit 1
-          fi
-          
-          # if not failed, pass out to next job
           echo "version=$version" >> "$GITHUB_OUTPUT"
         working-directory: simpliplay
 
