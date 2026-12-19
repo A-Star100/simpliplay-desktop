@@ -34,18 +34,3 @@ jobs:
         with:
           name: macos-universal
           path: simpliplay/dist/*.dmg
-
-      # - name: Prepare test ZIP
-      #   run: |
-      #     # ditto to preserve the mac metadata
-      #     cd simpliplay/dist
-      #     # zip the app into an uncomfy backpack
-      #     find . -name "SimpliPlay.app" -exec ditto -c -k --sequesterRsrc --keepParent "{}" test-app.zip \;
-
-      # - name: Upload testing binaries
-      #   uses: actions/upload-artifact@v6
-      #   with:
-      #     name: test-artifacts
-      #     path: simpliplay/dist/test-app.zip
-
-
