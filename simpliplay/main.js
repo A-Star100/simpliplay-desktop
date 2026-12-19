@@ -445,13 +445,8 @@ function openFileSafely(filePath) {
 }
 
 function isValidFileArg(arg) {
-  if (!arg || arg.startsWith('-') || arg.includes('electron') || arg.includes('/app/lib/SimpliPlay/SimpliPlay')) return false;
-  const resolvedPath = path.resolve(arg);
-  try {
-    return fs.statSync(resolvedPath).isFile();
-  } catch {
-    return false;
-  }
+  if (!arg || arg.startsWith('-') || arg.includes('electron') || arg.includes('/app/lib/')) return false;
+  return true;
 }
 
 app.on("window-all-closed", () => {
