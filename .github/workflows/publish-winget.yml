@@ -24,10 +24,7 @@ jobs:
           ref: "refs/tags/${{ github.event.inputs.tag }}"
           token: ${{ secrets.WINGET_PAT }}
           path: simpliplay-desktop
-
-      # - name: Warn
-      #   run: "echo 'Before running this, please make sure you've already published the Winget release with all needed assets!'"
-        
+          
       - name: Parse version num
         shell: bash
         id: ver-num
