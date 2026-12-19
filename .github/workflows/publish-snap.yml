@@ -40,3 +40,4 @@ jobs:
         with:
           store_login: ${{ secrets.STORE_LOGIN }}
           snap: SimpliPlay-amd64-linux.snap
+          channel: ${{ github.event.inputs.channel }}
