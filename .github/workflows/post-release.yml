@@ -9,3 +9,9 @@ jobs:
     if: ${{ github.event.release.prerelease && contains(github.event.release.tag_name, 'winget-') }}
     uses: ./.github/workflows/publish-winget.yml
     secrets: inherit
+  make-flatpak-pr:
+    if: ${{ !github.event.release.prerelease && contains(github.event.release.tag_name, 'release-') }}
+    uses: ./.github/workflows/make-flatpak-pr.yml
+    with:
+      tag: ${{ github.event.release.tag_name }}
+    secrets: inherit
