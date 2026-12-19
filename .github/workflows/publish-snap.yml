@@ -28,7 +28,7 @@ jobs:
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 #8.0.2
         with:
           path: ./snaps
-          pattern: linux-x64-snap
+          pattern: linux-*-snap
           merge-multiple: true
 
       - name: Setup Snapcraft
