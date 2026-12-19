@@ -1,8 +1,17 @@
 name: Publish to winget
 
 on:
-  workflow_call:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to make PR from'
+        required: true
+        type: string
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
 
 jobs:
   publish-winget:
@@ -11,7 +20,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #7.0.1
         with:
-          fetch-depth: 0
+          repository: A-Star100/simpliplay-desktop
+          ref: "refs/tags/${{ github.event.inputs.tag }}"
+          token: ${{ secrets.WINGET_PAT }}
+          path: simpliplay-desktop
 
       # - name: Warn
       #   run: "echo 'Before running this, please make sure you've already published the Winget release with all needed assets!'"
@@ -26,14 +38,6 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
         working-directory: simpliplay
 
-      - name: Get name of Winget release tag
-        shell: bash
-        id: winget_release
-        run: |
-          currenttag=$(git describe --tags --match="winget-*" --abbrev=0 2>/dev/null || echo "winget-X")
-          echo "Current winget release: $currenttag"
-          echo "currenttag=$currenttag" >> "$GITHUB_OUTPUT" # pipe for next job to have value
-
       - run: "echo 'If the next step fails with a permission error for UpdateRef, resync the fork of winget-pkgs manually to fix it'"
 
       - name: Publish to Winget
@@ -41,7 +45,7 @@ jobs:
         with:
           identifier: AnirudhSevugan.SimpliPlay
           token: ${{ secrets.WINGET_PAT }}
-          release-tag: ${{ steps.winget_release.outputs.currenttag }} # release tag where winget setup exe is
+          release-tag: ${{ github.event.inputs.tag }} # release tag where winget setup exe is
           version: ${{ steps.ver-num.outputs.version }} # ver num from main release tag
           release-notes-url: https://github.com/A-Star100/simpliplay-desktop/releases/tag/release-${{ steps.ver-num.outputs.version }}
           installers-regex: '\.exe$' # only exe files
