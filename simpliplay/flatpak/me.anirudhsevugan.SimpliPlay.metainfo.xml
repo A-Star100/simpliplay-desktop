@@ -15,13 +15,11 @@
     </branding>
     <description>
     <p>From WEBM and MKV all the way to HLS and MPEG-DASH, we support the most popular formats on every platform, and with our addon system, you can personalize the way you play media.</p>
-
-    <p>You can play media with features such as:</p>
     <ul>
-        <li>HLS and MPEG-DASH streams support, and codecs such as H.264, VP9, and AV1</li>
-        <li>Use add-ons coded in JavaScript to customize media playback, from custom skins to new features</li>
-        <li>WebVTT and SRT subtitles support</li>
-        <li>Take snapshots with Ctrl+S to capture perfect moments in your media, as well as any add-ons you've created</li>
+        <li>Streams support (HLS and MPEG-DASH) and common codecs</li>
+        <li>Addons (in JavaScript) can be used to customize media playback, from custom skins to new features</li>
+        <li>Subtitles support (WebVTT and SRT)</li>
+        <li>Screenshots using Ctrl+S to capture media, as well as any add-ons you've created</li>
         <li>Use DevTools (identical to what's in Chrome) to edit code for the player in realtime</li>
     </ul>
 
