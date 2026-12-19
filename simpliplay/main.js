@@ -452,8 +452,7 @@ function isValidFileArg(arg) {
 app.on("window-all-closed", () => {
   globalShortcut.unregisterAll();
   app.quit();
-  /* once bug fixed replace above with:
- if (process.platform !== 'darwin') app.quit() */
+  /* if (process.platform !== 'darwin') app.quit() */
 });
 
 app.on("will-quit", () => {
