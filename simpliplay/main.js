@@ -396,7 +396,7 @@ app.whenReady().then(() => {
   mainWindow?.on("blur", unregisterShortcuts);
 
   // Store but delay opening
-  const args = process.argv.slice(2);
+  const args = process.argv.slice(1);
   const fileArg = args.find(isValidFileArg);
 
   if (fileArg) {
@@ -431,7 +431,7 @@ function openFileSafely(filePath) {
     const absPath = path.resolve(filePath); // ensure absolute path
 
     if (mainWindow?.webContents) {
-        const winFileURL = pathToFileURL(filePath).href; // encode path so no special characters cause really bad errors
+        const winFileURL = pathToFileURL(filePath).href; // encode path for no special characters
         mainWindow.webContents.send("play-media", winFileURL);
     }
 
@@ -440,9 +440,9 @@ function openFileSafely(filePath) {
 }
 
 function isValidFileArg(arg) {
+  if (!arg || arg.startsWith('-') || arg.includes('electron') || arg.includes('/app/lib/SimpliPlay/SimpliPlay')) return false;
   const resolvedPath = path.resolve(arg);
   try {
-    // for zypak since the slice returns the /app/lib path
     return fs.statSync(resolvedPath).isFile();
   } catch {
     return false;
