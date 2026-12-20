@@ -39,5 +39,5 @@ jobs:
       - uses: snapcore/action-publish@214b86e5ca036ead1668c79afb81e550e6c54d40 #1.2.0
         with:
           store_login: ${{ secrets.STORE_LOGIN }}
-          snap: SimpliPlay-amd64-linux.snap
+          snap: ./snaps/SimpliPlay-amd64-linux.snap
           channel: ${{ github.event.inputs.channel }}
