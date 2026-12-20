@@ -13,6 +13,7 @@ finish-args:
   - --share=ipc
   - --socket=wayland
   - --socket=fallback-x11
+  - --device=dri
   - --socket=pulseaudio
   - --share=network
   - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
