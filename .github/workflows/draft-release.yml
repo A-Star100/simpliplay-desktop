@@ -49,6 +49,16 @@ jobs:
             echo ""
           } > "${{ github.workspace }}/CHANGELOG.md"
 
+      - name: Parse version num
+        shell: bash
+        id: ver-num
+        run: |
+          # search from main.js
+          version=$(awk -F"['\"]" '/let version/ {print $2}' main.js)
+          # if not failed, pass out to next job
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+        working-directory: simpliplay
+
       - name: Create draft release and upload assets
         uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 #3.0.6
         with:
