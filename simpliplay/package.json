@@ -69,12 +69,12 @@
         "AppImage"
       ],
       "icon": "icon.png",
+      "executableName": "simpliplay",
       "synopsis": "The mission to make media playback accessible anywhere, anytime.",
       "artifactName": "SimpliPlay-${arch}-linux.${ext}",
       "syncDesktopName": true,
       "desktop": {
         "entry": {
-          "Exec": "simpliplay %F",
           "MimeType": "video/mp4;video/x-matroska;video/webm;video/x-m4v;video/quicktime;video/ogg;audio/mp4;audio/x-m4a;audio/ogg;audio/mpeg;audio/mp3;audio/wav;audio/x-wav;audio/flac;"
         }
       }
