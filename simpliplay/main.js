@@ -88,7 +88,7 @@ const createWindow = (onReadyCallback) => {
       preload: path.join(__dirname, "preload.js"),
       contextIsolation: true,
       enableRemoteModule: false,
-      nodeIntegration: false, // anyone debugging this: keep this false for security pls
+      nodeIntegration: false,
       sandbox: true,
     },
   });
@@ -112,13 +112,13 @@ const createWindow = (onReadyCallback) => {
   mainWindow.once("ready-to-show", () => {
 
   if (gpuAccel === "disabled") {
-      dialog.showMessageBox(mainWindow, {
-    type: 'warning',
-    buttons: ['Ok'],
-    defaultId: 0,
-    title: 'Warning!',
-    message: "Disabling GPU acceleration greatly decreases performance and can disable certain codecs (and HDR10 videos) from playing properly, and is not recommended. But if you're curious, I don't wanna stop you.",
-  });
+    dialog.showMessageBox(mainWindow, {
+      type: 'warning',
+      buttons: ['Ok'],
+      defaultId: 0,
+      title: 'Warning!',
+      message: "Disabling GPU acceleration greatly decreases performance and can disable certain codecs (and HDR10 videos) from playing properly, and is not recommended. But if you're curious, I don't wanna stop you.",
+    });
   } 
 
     if (onReadyCallback) onReadyCallback();
