@@ -79,9 +79,6 @@
           "MimeType": "video/mp4;video/x-matroska;video/webm;video/x-m4v;video/quicktime;video/ogg;audio/mp4;audio/x-m4a;audio/ogg;audio/mpeg;audio/mp3;audio/wav;audio/x-wav;audio/flac;"
         },
       },
-      "executableArgs": [
-        "--ozone-platform-hint=auto"
-      ]
     },
     "fileAssociations": [
       {
