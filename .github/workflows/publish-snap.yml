@@ -14,9 +14,6 @@ on:
       channel:
         type: string
         required: true
-      arches:
-        type: string
-        required: false
 
 jobs:
   publish:
