@@ -34,7 +34,6 @@ jobs:
           echo "/snap/bin" >> $GITHUB_PATH
 
       - name: Upload snap
-        shell: bash
         env:
           SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.STORE_LOGIN }}
           CHANNEL: ${{ github.event.inputs.channel }}
