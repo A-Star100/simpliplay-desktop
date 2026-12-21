@@ -36,8 +36,9 @@ jobs:
           sudo snap install snapcraft --classic --channel=latest/stable
           echo "/snap/bin" >> $GITHUB_PATH
 
-      - uses: snapcore/action-publish@214b86e5ca036ead1668c79afb81e550e6c54d40 #1.2.0
-        with:
-          store_login: ${{ secrets.STORE_LOGIN }}
-          snap: ./snaps/SimpliPlay-amd64-linux.snap
-          channel: ${{ github.event.inputs.channel }}
+      - name: Upload snap
+        shell: bash
+        env:
+          SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.STORE_LOGIN }}
+          CHANNEL: ${{ github.event.inputs.channel }}
+        run: snapcraft upload ./snaps/SimpliPlay-amd64-linux.snap --release=$channel
