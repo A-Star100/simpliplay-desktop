@@ -9,12 +9,6 @@ on:
         default: 'edge'
         type: choice
         options: [edge, stable, beta, canary]
-      stores:
-        description: "Storefronts (doesn't include GitHub Releases obviously) to build and/or publish for"
-        required: true
-        default: 'all'
-        type: choice
-        options: [snapstore, msstore, winget, all, none]
 
 jobs:
   build-linux:
@@ -22,9 +16,8 @@ jobs:
 
   # needs these inputs to decide
   publish-snap:
-    if: inputs.stores == 'snapstore' || inputs.stores == 'all'
     needs: [build-linux]
     uses: ./.github/workflows/publish-snap.yml
     with:
-      channel: ${{ inputs.snap_channel }}
+      channel: ${{ github.event.inputs.snap_channel }}
     secrets: inherit
