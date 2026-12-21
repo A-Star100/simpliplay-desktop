@@ -410,6 +410,8 @@ app.whenReady().then(() => {
     openFileSafely(filePath);
   });
 
+  // without app.isPackaged it triggers during playwright tests
+  // macOS uses the open-file event listener instead
   if (app.isPackaged && ["win32", "linux"].includes(process.platform)) { 
     if (!app.requestSingleInstanceLock()) {
       app.quit();
@@ -451,6 +453,7 @@ function openFileSafely(filePath) {
 }
 
 function isValidFileArg(arg) {
+  // janky... but it excludes /app/lib because in the flatpak, zypak-wrapper's args includes the executable
   if (!arg || arg.startsWith('-') || arg.includes('electron') || arg.includes('/app/lib/')) return false;
   return true;
 }
