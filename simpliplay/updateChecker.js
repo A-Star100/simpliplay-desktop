@@ -35,8 +35,7 @@ function compareVersions(v1, v2) {
 }
 
 /**
- * Checks for update and shows native dialog if update is available.
- * @param {string} currentVersion 
+  Checks for update and shows a dialog if update is available.
  */
 async function checkForUpdate(currentVersion) {
   try {
@@ -53,7 +52,7 @@ async function checkForUpdate(currentVersion) {
     const latestVersion = normalizeVersion(versionMatch[1]);
 
     const cmp = compareVersions(latestVersion, currentVersion);
-
+    
     if (cmp > 0) {
       const result = dialog.showMessageBoxSync({
         type: 'info',
@@ -63,9 +62,9 @@ async function checkForUpdate(currentVersion) {
         title: 'Update Available',
         message: `A new version (${latestVersion}) is available. Would you like to download it?`,
       });
-
+      // if download was pressed
       if (result === 0) {
-        shell.openExternal("https://simpliplay.netlify.app/#download-options");
+        shell.openExternal("https://simpliplay.anirudhsevugan.me/#download-options");
       }
     } else {
       dialog.showMessageBoxSync({
