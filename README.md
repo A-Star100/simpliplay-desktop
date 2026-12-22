@@ -7,3 +7,6 @@ Refer to the [installation guide](https://simpliplay.anirudhsevugan.me/docs/docs
 
 ## Development setup
 Read the docs ([Electron - Tutorial](https://www.electronjs.org/docs/latest/tutorial/tutorial-prerequisites)).
+
+## Licensing
+Everything is under the MIT License, *except* the app's icon, which is from Flaticon.
