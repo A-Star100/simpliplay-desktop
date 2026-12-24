@@ -7,7 +7,7 @@ const { checkForUpdate } = require('./updateChecker');
 let gpuAccel = "";
 let allFilesAccess = false;
 let didRegisterShortcuts = false;
-let version = "2.3.7.0"
+let version = "2.3.8.0"
 const loadedAddonsURLs = new Set();
 
 if (process.platform === 'darwin') {
