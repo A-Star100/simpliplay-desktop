@@ -30,13 +30,16 @@ if (allFilesAccess === false) {
     session.defaultSession.webRequest.onBeforeRequest(
       { urls: ['file:///*'] },
       (details, callback) => {
-        // allow only the asar and video and audio files
+        // allow the asar, video and audio files
         // this still allows access to some network shares, but that's intentional
         const appUrlPrefix = pathToFileURL(app.getAppPath()).href + '/';
         const normalizedUrl = new URL(details.url).href;
         const isAppFile = normalizedUrl.startsWith(appUrlPrefix);
         const isMedia = details.resourceType === 'media';
-        callback({ cancel: !isAppFile && !isMedia });
+        // fix to allow addons
+        const filePath = path.resolve(fileURLToPath(details.url));
+        const isAddon = loadedAddons.has(filePath);
+        callback({ cancel: !isAppFile && !isMedia && !isAddon });
       }
     );
   });
