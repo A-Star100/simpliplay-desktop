@@ -33,9 +33,7 @@
     "electronFuses": {
       "runAsNode": false,
       "enableNodeOptionsEnvironmentVariable": false,
-      "enableNodeCliInspectArguments": false,
-      "onlyLoadAppFromAsar": true,
-      "enableEmbeddedAsarIntegrityValidation": true
+      "enableNodeCliInspectArguments": false
     },
     "nsis": {
       "oneClick": false,
@@ -64,10 +62,7 @@
       ],
       "icon": "icon.icns",
       "artifactName": "SimpliPlay-${arch}-darwin.${ext}",
-      "identity": null,
-      "electronFuses": {
-        "enableEmbeddedAsarIntegrityValidation": false
-      }
+      "identity": null
     },
     "win": {
       "target": "nsis",
