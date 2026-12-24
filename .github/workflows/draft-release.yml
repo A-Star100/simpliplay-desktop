@@ -72,3 +72,4 @@ jobs:
             all-artifacts/**/*.dmg
             all-artifacts/**/*.AppImage
           token: ${{ secrets.GITHUB_TOKEN }}
+          continue-on-error: true
