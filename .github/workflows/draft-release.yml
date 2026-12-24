@@ -61,10 +61,10 @@ jobs:
         working-directory: simpliplay
 
       - name: Create draft release and upload assets
-        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 #3.0.6
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 #3.1.0
         with:
           tag_name: ${{ steps.ver-num.outputs.version }}
-          name: "SimpliPlay Desktop ({{ steps.ver-num.outputs.version }})"
+          name: "SimpliPlay Desktop (v{{ steps.ver-num.outputs.version }})"
           draft: true
           body_path: CHANGELOG.md
           files: |
@@ -72,4 +72,3 @@ jobs:
             all-artifacts/**/*.dmg
             all-artifacts/**/*.AppImage
           token: ${{ secrets.GITHUB_TOKEN }}
-        continue-on-error: true
