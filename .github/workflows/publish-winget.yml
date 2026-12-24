@@ -31,9 +31,10 @@ jobs:
         run: |
           ls -la # debug
           # search from main.js
-          version=$(awk -F"['\"]" '/let version/ {print $2}' simpliplay/main.js)
+          version=$(awk -F"['\"]" '/let version/ {print $2}' main.js)
           # if not failed, pass out to next job
           echo "version=$version" >> "$GITHUB_OUTPUT"
+        working-directory: simpliplay-desktop/simpliplay
 
       - run: "echo 'If the next step fails with a permission error for UpdateRef, resync the fork of winget-pkgs manually to fix it'"
 
