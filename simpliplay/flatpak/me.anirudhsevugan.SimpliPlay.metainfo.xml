@@ -22,7 +22,6 @@
         <li>Screenshots using Ctrl+S to capture any moments in your media, as well as any add-ons you've created</li>
         <li>Use DevTools (identical to what's in Chrome) to edit code for the player in realtime</li>
     </ul>
-
     <p>App icon from Vector Stall - (www.flaticon.com)</p>
     </description>
     <launchable type="desktop-id">me.anirudhsevugan.SimpliPlay.desktop</launchable>
@@ -50,15 +49,22 @@
       </release>
     </releases>
     <keywords>
-        <keyword>media</keyword>
-        <keyword>player</keyword>
-        <keyword>video</keyword>
-        <keyword>streaming</keyword>
+      <keyword>media</keyword>
+      <keyword>player</keyword>
+      <keyword>video</keyword>
+      <keyword>streaming</keyword>
     </keywords>
+    <categories>
+      <category>AudioVideo</category>
+      <category>Audio</category>
+    </categories>
     <recommends>
       <control>keyboard</control>
       <control>pointing</control>
     </recommends>
+    <supports>
+      <control>touch</control>
+    </supports>
     <url type="homepage">https://simpliplay.anirudhsevugan.me/</url>
     <url type="vcs-browser">https://github.com/A-Star100/simpliplay-desktop</url>
     <url type="bugtracker">https://github.com/A-Star100/simpliplay-desktop/issues</url>
