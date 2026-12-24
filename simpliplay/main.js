@@ -297,6 +297,7 @@ if (existingAddonsMenuItem) {
               if (menuItem.checked) {
                 fs.access(filePath, (err) => {
                   if (!err) {
+                      loadedAddonsURLs.add(fileURL);
                       mainWindow.webContents.send('load-addon', fileURL);
                   } else {
                       dialog.showMessageBox(mainWindow, {
