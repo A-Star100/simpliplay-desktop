@@ -68,8 +68,13 @@ jobs:
           draft: true
           body_path: CHANGELOG.md
           files: |
-            all-artifacts/**/*.exe
-            all-artifacts/**/*.dmg
-            all-artifacts/**/*.AppImage
+            all-artifacts/**/SimpliPlay-arm64-darwin.dmg
+            all-artifacts/**/SimpliPlay-x64-darwin.dmg
+            all-artifacts/**/SimpliPlay-universal-darwin.dmg
+            all-artifacts/**/SimpliPlay-arm64-linux.AppImage
+            all-artifacts/**/SimpliPlay-x86_64-linux.AppImage
+            all-artifacts/**/SimpliPlay-win-setup.exe
+            all-artifacts/**/SimpliPlay-arm64-win-setup.exe
+            all-artifacts/**/SimpliPlay-x64-win-setup.exe
           token: ${{ secrets.GITHUB_TOKEN }}
         continue-on-error: true
