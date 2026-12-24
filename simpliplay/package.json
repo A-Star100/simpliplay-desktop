@@ -64,7 +64,10 @@
       ],
       "icon": "icon.icns",
       "artifactName": "SimpliPlay-${arch}-darwin.${ext}",
-      "identity": null
+      "identity": null,
+      "electronFuses": {
+        "enableEmbeddedAsarIntegrityValidation": false
+      }
     },
     "win": {
       "target": "nsis",
