@@ -21,7 +21,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #7.0.1
         with:
           repository: A-Star100/simpliplay-desktop
-          ref: "refs/tags/${{ github.event.inputs.tag }}"
+          ref: "refs/tags/${{ inputs.tag }}"
           token: ${{ secrets.WINGET_PAT }}
           path: simpliplay-desktop
           
@@ -43,7 +43,7 @@ jobs:
         with:
           identifier: AnirudhSevugan.SimpliPlay
           token: ${{ secrets.WINGET_PAT }}
-          release-tag: ${{ github.event.inputs.tag }} # release tag where winget setup exe is
+          release-tag: ${{ inputs.tag }} # release tag where winget setup exe is
           version: ${{ steps.ver-num.outputs.version }} # ver num from main release tag
           release-notes-url: https://github.com/A-Star100/simpliplay-desktop/releases/tag/release-${{ steps.ver-num.outputs.version }}
           installers-regex: '\.exe$' # only exe files
