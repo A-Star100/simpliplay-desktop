@@ -5,6 +5,7 @@ const os = require('os');
 const { pathToFileURL } = require("url");
 const { checkForUpdate } = require('./updateChecker');
 let gpuAccel = "";
+let allFilesAccess = false;
 let didRegisterShortcuts = false;
 let version = "2.3.7.0"
 
@@ -20,20 +21,26 @@ if (process.argv.includes('--disable-gpu')) {
   app.disableHardwareAcceleration();
   gpuAccel = "disabled";
 }
+if (process.argv.includes('--all-files-access')) {
+  allFilesAccess = true;
+}
 
-app.whenReady().then(() => {
-  session.defaultSession.webRequest.onBeforeRequest(
-    { urls: ['file:///*'] },
-    (details, callback) => {
-      // allow only the asar and video and audio files
-      const appUrlPrefix = pathToFileURL(app.getAppPath()).href + '/';
-      const normalizedUrl = new URL(details.url).href;
-      const isAppFile = normalizedUrl.startsWith(appUrlPrefix);
-      const isMedia = details.resourceType === 'media';
-      callback({ cancel: !isAppFile && !isMedia });
-    }
-  );
-});
+if (allFilesAccess === false) {
+  app.whenReady().then(() => {
+    session.defaultSession.webRequest.onBeforeRequest(
+      { urls: ['file:///*'] },
+      (details, callback) => {
+        // allow only the asar and video and audio files
+        // this still allows access to some network shares, but that's intentional
+        const appUrlPrefix = pathToFileURL(app.getAppPath()).href + '/';
+        const normalizedUrl = new URL(details.url).href;
+        const isAppFile = normalizedUrl.startsWith(appUrlPrefix);
+        const isMedia = details.resourceType === 'media';
+        callback({ cancel: !isAppFile && !isMedia });
+      }
+    );
+  });
+}
 
 // handle file open events on macOS
 app.on('open-file', (event, filePath) => {
@@ -130,8 +137,21 @@ const createWindow = (onReadyCallback) => {
       type: 'warning',
       buttons: ['Ok'],
       defaultId: 0,
-      title: 'Warning!',
-      message: "Disabling GPU acceleration greatly decreases performance and can disable certain codecs (and HDR10 videos) from playing properly, and is not recommended. But if you're curious, I don't wanna stop you.",
+      title: 'GPU acceleration disabled',
+      message: "Disabling GPU acceleration greatly decreases performance and can disable certain types of videos from playing properly. But if you're curious, I don't wanna stop you.",
+    });
+  } 
+
+  if (allFilesAccess === true) {
+    dialog.showMessageBox(mainWindow, {
+      type: 'warning',
+      buttons: ['Quit', 'Continue'],
+      defaultId: 0,
+      cancelId: 0,
+      title: 'All files access enabled',
+      message: "All files access has been enabled. This means that add-ons can read any file from your hard drive. This isn't recommended for normal use.",
+    }).then(({ response }) => {
+      if (response === 0) app.quit();
     });
   } 
 
