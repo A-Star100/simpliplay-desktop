@@ -29,7 +29,7 @@ jobs:
   # needs these inputs to decide
   publish-snap:
     if: inputs.stores == 'snapstore' || inputs.stores == 'all'
-    needs: [build-linux]
+    needs: [build-linux, playwright-test]
     uses: ./.github/workflows/publish-snap.yml
     with:
       channel: ${{ github.event.inputs.snap_channel }}
