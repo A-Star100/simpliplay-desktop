@@ -1,6 +1,7 @@
 # ignore build dirs
 /build/
 /dist/
+simpliplay/dist/
 /bin/
 
 # ignore system junk files

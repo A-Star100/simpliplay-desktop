@@ -8,6 +8,7 @@ let gpuAccel = "";
 let allFilesAccess = false;
 let didRegisterShortcuts = false;
 let version = "2.3.7.0"
+const loadedAddonsURLs = new Set();
 
 if (process.platform === 'darwin') {
   if (process.argv.includes('--use-gl')) {
@@ -36,9 +37,7 @@ if (allFilesAccess === false) {
         const normalizedUrl = new URL(details.url).href;
         const isAppFile = normalizedUrl.startsWith(appUrlPrefix);
         const isMedia = details.resourceType === 'media';
-        // fix to allow addons
-        const filePath = path.resolve(fileURLToPath(details.url));
-        const isAddon = loadedAddons.has(filePath);
+        const isAddon = loadedAddonsURLs.has(normalizedUrl);
         callback({ cancel: !isAppFile && !isMedia && !isAddon });
       }
     );
@@ -287,6 +286,7 @@ if (existingAddonsMenuItem) {
         }
 
         if (!loadedAddons.has(filePath)) {
+          loadedAddonsURLs.add(fileURL);
           mainWindow.webContents.send('load-addon', fileURL);
 
           const addonMenuItem = new MenuItem({
@@ -316,6 +316,7 @@ if (existingAddonsMenuItem) {
 
               } else {
                 mainWindow.webContents.send('unload-addon', fileURL);
+                loadedAddonsURLs.delete(fileURL);
               }
             }
           });
