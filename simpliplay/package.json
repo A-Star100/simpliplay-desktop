@@ -30,11 +30,6 @@
     "directories": {
       "output": "dist"
     },
-    "electronFuses": {
-      "runAsNode": false,
-      "enableNodeOptionsEnvironmentVariable": false,
-      "enableNodeCliInspectArguments": false
-    },
     "nsis": {
       "oneClick": false,
       "installerIcon": "icon.ico",
