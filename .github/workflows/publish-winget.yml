@@ -29,6 +29,7 @@ jobs:
         shell: bash
         id: ver-num
         run: |
+          ls -la # debug
           # search from main.js
           version=$(awk -F"['\"]" '/let version/ {print $2}' main.js)
           # if not failed, pass out to next job
