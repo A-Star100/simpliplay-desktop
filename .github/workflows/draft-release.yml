@@ -25,7 +25,6 @@ jobs:
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 #8.0.2
         with:
           path: ./all-artifacts
-          run-id: 51500283907
           merge-multiple: true
 
       - name: Filter out some artifacts
@@ -73,4 +72,4 @@ jobs:
             all-artifacts/**/*.dmg
             all-artifacts/**/*.AppImage
           token: ${{ secrets.GITHUB_TOKEN }}
-          continue-on-error: true
+        continue-on-error: true
