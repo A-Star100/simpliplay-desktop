@@ -1,4 +1,4 @@
-const { app, BrowserWindow, Menu, MenuItem, shell, dialog, globalShortcut } = require('electron');
+const { app, BrowserWindow, Menu, MenuItem, shell, dialog, globalShortcut, session } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
@@ -6,7 +6,7 @@ const { pathToFileURL } = require("url");
 const { checkForUpdate } = require('./updateChecker');
 let gpuAccel = "";
 let didRegisterShortcuts = false;
-let version = "2.3.6.0"
+let version = "2.3.7.0"
 
 if (process.platform === 'darwin') {
   if (process.argv.includes('--use-gl')) {
@@ -20,6 +20,20 @@ if (process.argv.includes('--disable-gpu')) {
   app.disableHardwareAcceleration();
   gpuAccel = "disabled";
 }
+
+app.whenReady().then(() => {
+  session.defaultSession.webRequest.onBeforeRequest(
+    { urls: ['file:///*'] },
+    (details, callback) => {
+      // allow only the asar and video and audio files
+      const appUrlPrefix = pathToFileURL(app.getAppPath()).href + '/';
+      const normalizedUrl = new URL(details.url).href;
+      const isAppFile = normalizedUrl.startsWith(appUrlPrefix);
+      const isMedia = details.resourceType === 'media';
+      callback({ cancel: !isAppFile && !isMedia });
+    }
+  );
+});
 
 // handle file open events on macOS
 app.on('open-file', (event, filePath) => {
