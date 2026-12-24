@@ -1,5 +1,4 @@
 name: Publish to Snap Store
-#todo: possibly refactor
 on:
   workflow_dispatch:
     inputs:
