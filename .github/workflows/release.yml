@@ -18,18 +18,21 @@ on:
 
 jobs:
   build-linux:
+    needs: [playwright-test]
     uses: ./.github/workflows/build-linux.yml
 
   build-macos:
+    needs: [playwright-test]
     uses: ./.github/workflows/build-macos.yml
 
   build-windows:
+    needs: [playwright-test]
     uses: ./.github/workflows/build-win.yml
 
   # needs these inputs to decide
   publish-snap:
     if: inputs.stores == 'snapstore' || inputs.stores == 'all'
-    needs: [build-linux]
+    needs: [build-linux, playwright-test]
     uses: ./.github/workflows/publish-snap.yml
     with:
       channel: ${{ github.event.inputs.snap_channel }}
@@ -39,6 +42,7 @@ jobs:
   # a separate version is built for winget
   build-winget:
     if: inputs.stores == 'winget' || inputs.stores == 'all'
+    needs: [playwright-test]
     permissions:
       contents: write
     uses: ./.github/workflows/build-winget.yml
@@ -47,6 +51,7 @@ jobs:
   # a separate version is also built for the MS store
   build-msstore:
     if: inputs.stores == 'msstore' || inputs.stores == 'all'
+    needs: [playwright-test]
     uses: ./.github/workflows/publish-msstore.yml
 
   playwright-test:
