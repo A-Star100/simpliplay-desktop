@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #7.0.1
         with:
           repository: A-Star100/simpliplay-desktop
-          ref: "refs/tags/${{ github.event.inputs.tag }}"
+          ref: "refs/tags/${{ inputs.tag }}"
           token: ${{ secrets.WINGET_PAT }}
           path: simpliplay-desktop
 
@@ -45,7 +45,7 @@ jobs:
 
       - name: Update tag and commit
         env:  
-          release_tag: ${{ github.event.inputs.tag }}
+          release_tag: ${{ inputs.tag }}
         run: |
           commit=$(git -C simpliplay-desktop/ rev-list -n 1 "refs/tags/$release_tag")
           echo "Commit: $commit"
@@ -73,6 +73,6 @@ jobs:
           branch: update-app
           delete-branch: true
           base: master
-          commit-message: "Auto update to ${{ github.event.inputs.tag }}"
-          title: "Update to ${{ github.event.inputs.tag }}"
+          commit-message: "Auto update to ${{ inputs.tag }}"
+          title: "Update to ${{ inputs.tag }}"
           body: "Auto update generated sources json and tag and commit to match ${{ github.event.inputs.tag }}"
