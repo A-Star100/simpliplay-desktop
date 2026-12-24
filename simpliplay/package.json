@@ -30,6 +30,13 @@
     "directories": {
       "output": "dist"
     },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true,
+      "enableEmbeddedAsarIntegrityValidation": true
+    },
     "nsis": {
       "oneClick": false,
       "installerIcon": "icon.ico",
