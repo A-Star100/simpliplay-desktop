@@ -75,4 +75,4 @@ jobs:
           base: master
           commit-message: "Auto update to ${{ inputs.tag }}"
           title: "Update to ${{ inputs.tag }}"
-          body: "Auto update generated sources json and tag and commit to match ${{ github.event.inputs.tag }}"
+          body: "Auto update generated sources json and tag and commit to match ${{ inputs.tag }}"

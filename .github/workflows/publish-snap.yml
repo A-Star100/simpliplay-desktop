@@ -35,5 +35,5 @@ jobs:
       - name: Upload snap
         env:
           SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.STORE_LOGIN }}
-          CHANNEL: ${{ github.event.inputs.channel }}
+          CHANNEL: ${{ inputs.channel }}
         run: snapcraft upload ./snaps/SimpliPlay-amd64-linux.snap --release=$CHANNEL
