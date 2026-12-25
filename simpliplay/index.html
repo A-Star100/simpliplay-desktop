@@ -8,9 +8,9 @@
   default-src 'self'; 
   script-src 'self'; 
   style-src 'self'; 
-  img-src 'self' data:; 
+  img-src 'self' data: blob: https: http:;
   media-src * blob: file:; 
-  connect-src *;
+  connect-src 'self' https: http: wss: ws: blob:;
   font-src 'self'; 
   object-src 'none'; 
   child-src 'none'; 
